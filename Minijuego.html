@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏃 Minecraft Runner Mejorado 🏃</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Press Start 2P', cursive;
+    background: url('https://wallpapercave.com/wp/wp4923981.jpg') center/cover;
+    color: #00ff00;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-top: 20px;
+    text-shadow: 2px 2px 0 #000;
+  }
+
+  #gameContainer {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    height: 250px;
+    margin: 40px auto;
+    border: 3px solid #00ff00;
+    background: rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    box-shadow: 0 0 20px #00ff00;
+  }
+
+  #player {
+    position: absolute;
+    bottom: 10px;
+    left: 50px;
+    width: 30px;
+    height: 30px;
+    background: #00ff00;
+    border: 2px solid black;
+    border-radius: 5px;
+  }
+
+  .obstacle {
+    position: absolute;
+    bottom: 10px;
+    width: 30px;
+    height: 30px;
+    background: red;
+    border: 2px solid black;
+    border-radius: 5px;
+  }
+
+  .coin {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: yellow;
+    border-radius: 50%;
+    border: 2px solid orange;
+  }
+
+  #ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: #00ff00;
+  }
+
+  #score {
+    font-size: 12px;
+    margin-top: 15px;
+    text-shadow: 0 0 5px #000;
+  }
+
+  button {
+    background-color: #00cc00;
+    color: #000;
+    border: 2px solid #00ff00;
+    padding: 10px 15px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #00ff00;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #00ff00;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 10px 20px;
+    color: #00ff00;
+    text-decoration: none;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    transition: 0.3s;
+  }
+
+  a:hover {
+    background: #00ff00;
+    color: #000;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #00ff00;
+  }
+
+  /* Animación del salto */
+  .jump {
+    animation: jump 0.5s ease-out;
+  }
+
+  @keyframes jump {
+    0% { bottom: 10px; }
+    50% { bottom: 80px; }
+    100% { bottom: 10px; }
+  }
+</style>
+</head>
+<body>
+<h1>🏃 Minecraft Runner Mejorado 🏃</h1>
+<p>Usa <b>Espacio</b> para saltar y <b>Flechas Izquierda/Derecha</b> para moverte. Recoge monedas y evita obstáculos!</p>
+
+<div id="gameContainer">
+  <div id="player"></div>
+  <div id="ground"></div>
+</div>
+
+<p id="score">Puntuación: 0</p>
+<button onclick="jump()">⬆️ Saltar</button><br>
+<a href="index.html">⬅️ Volver al Inicio</a>
+
+<!-- Sonidos -->
+<audio id="jumpSound" src="https://assets.mixkit.co/sfx/preview/mixkit-player-jumping-2043.mp3"></audio>
+<audio id="hitSound" src="https://assets.mixkit.co/sfx/preview/mixkit-retro-arcade-explosion-1690.mp3"></audio>
+<audio id="coinSound" src="https://assets.mixkit.co/sfx/preview/mixkit-video-game-win-2016.mp3"></audio>
+
+<script>
+const player = document.getElementById("player");
+const container = document.getElementById("gameContainer");
+const scoreDisplay = document.getElementById("score");
+const jumpSound = document.getElementById("jumpSound");
+const hitSound = document.getElementById("hitSound");
+const coinSound = document.getElementById("coinSound");
+
+let score = 0;
+let gameOver = false;
+
+// Saltar
+function jump() {
+  if (!player.classList.contains("jump")) {
+    player.classList.add("jump");
+    jumpSound.currentTime = 0;
+    jumpSound.play();
+    setTimeout(() => player.classList.remove("jump"), 500);
+  }
+}
+
+// Mover lateral
+let playerLeft = 50;
+document.addEventListener("keydown", e => {
+  if (e.code === "ArrowUp" || e.code === "Space") jump();
+  if (e.code === "ArrowRight") movePlayer(10);
+  if (e.code === "ArrowLeft") movePlayer(-10);
+});
+
+function movePlayer(offset) {
+  playerLeft += offset;
+  if (playerLeft < 0) playerLeft = 0;
+  if (playerLeft > container.clientWidth - 30) playerLeft = container.clientWidth - 30;
+  player.style.left = playerLeft + "px";
+}
+
+// Obstáculos y monedas
+function createObstacle() {
+  const obs = document.createElement("div");
+  obs.classList.add("obstacle");
+  obs.style.right = "-30px";
+  obs.style.bottom = "10px";
+  obs.speed = Math.random() * 3 + 2; // velocidad variable
+  container.appendChild(obs);
+  return obs;
+}
+
+function createCoin() {
+  const coin = document.createElement("div");
+  coin.classList.add("coin");
+  coin.style.left = Math.random() * (container.clientWidth - 20) + "px";
+  coin.style.bottom = Math.random() * 100 + 50 + "px";
+  container.appendChild(coin);
+  return coin;
+}
+
+let obstacles = [createObstacle()];
+let coins = [createCoin()];
+
+// Actualizar juego
+function gameLoop() {
+  if (gameOver) return;
+
+  obstacles.forEach(obs => {
+    let right = parseFloat(obs.style.right);
+    obs.style.right = (right + obs.speed) + "px";
+
+    // Colisión jugador
+    const playerRect = player.getBoundingClientRect();
+    const obsRect = obs.getBoundingClientRect();
+    if (!(playerRect.right < obsRect.left || 
+          playerRect.left > obsRect.right || 
+          playerRect.bottom < obsRect.top || 
+          playerRect.top > obsRect.bottom)) {
+      hitSound.currentTime = 0;
+      hitSound.play();
+      gameOver = true;
+      alert("💀 ¡Perdiste! Puntuación final: " + score);
+      location.reload();
+    }
+
+    // Reusar obstáculos
+    if (right > container.clientWidth) {
+      obs.style.right = "-30px";
+      obs.speed = Math.random() * 3 + 2;
+    }
+  });
+
+  coins.forEach((coin, idx) => {
+    const playerRect = player.getBoundingClientRect();
+    const coinRect = coin.getBoundingClientRect();
+    if (!(playerRect.right < coinRect.left || 
+          playerRect.left > coinRect.right || 
+          playerRect.bottom < coinRect.top || 
+          playerRect.top > coinRect.bottom)) {
+      score += 10;
+      scoreDisplay.textContent = "Puntuación: " + score;
+      coinSound.currentTime = 0;
+      coinSound.play();
+      container.removeChild(coin);
+      coins[idx] = createCoin();
+    }
+  });
+
+  // Puntaje normal
+  score++;
+  scoreDisplay.textContent = "Puntuación: " + score;
+
+  requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+</script>
+</body>
+</html>

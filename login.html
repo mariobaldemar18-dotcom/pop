@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de Sesión - Minecraft Style</title>
+
+  <!-- Fuente pixelada estilo Minecraft -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    /* === Fondo tipo Minecraft === */
+    body.login-body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Press Start 2P', cursive;
+      color: #00ff00;
+      background-image: url('https://www.gratistodo.com/wp-content/uploads/2017/02/Minecraft-17.jpg'); /* Fondo Minecraft (césped y cielo) */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* === Cuadro del login === */
+    .login-container {
+      background-color: rgba(0, 0, 0, 0.75);
+      padding: 40px;
+      border-radius: 10px;
+      text-align: center;
+      width: 330px;
+      box-shadow: 0px 0px 20px #00ff00;
+      border: 3px solid #00ff00;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0px 0px 10px #00ff00; }
+      to { box-shadow: 0px 0px 25px #00ff00; }
+    }
+
+    .login-container h2 {
+      margin-bottom: 25px;
+      text-shadow: 0px 0px 10px #00ff00;
+      color: #00ff00;
+      font-size: 12px;
+    }
+
+    .login-container input {
+      display: block;
+      width: 90%;
+      margin: 10px auto;
+      padding: 10px;
+      border: 2px solid #00ff00;
+      border-radius: 5px;
+      background-color: #222;
+      color: #00ff00;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .login-container input::placeholder {
+      color: #00cc00;
+    }
+
+    /* === Botón con efecto animado === */
+    .login-container button {
+      background-color: #00cc00;
+      color: #000;
+      border: 2px solid #00ff00;
+      padding: 10px;
+      width: 95%;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 10px;
+      text-transform: uppercase;
+      font-family: 'Press Start 2P', cursive;
+      transition: all 0.2s;
+    }
+
+    .login-container button:hover {
+      background-color: #00ff00;
+      color: #111;
+      transform: scale(1.05);
+      box-shadow: 0px 0px 15px #00ff00;
+    }
+
+    #mensaje-error {
+      color: red;
+      margin-top: 10px;
+      font-size: 9px;
+    }
+
+    /* Pequeña animación de entrada */
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-container {
+      animation: aparecer 1s ease-out;
+    }
+  </style>
+</head>
+<body class="login-body">
+  <div class="login-container">
+    <h2>⛏️ Iniciar Sesión ⛏️</h2>
+    <input type="text" id="usuario" placeholder="Usuario o correo">
+    <input type="password" id="clave" placeholder="Contraseña">
+    <button onclick="iniciarSesion()">Entrar al Mundo</button>
+    <p id="mensaje-error"></p>
+  </div>
+
+  <script>
+    // Función para iniciar sesión
+    function iniciarSesion() {
+      const usuario = document.getElementById("usuario").value;
+      const clave = document.getElementById("clave").value;
+      const mensajeError = document.getElementById("mensaje-error");
+
+      if (usuario.trim() !== "" && clave.trim() !== "") {
+        localStorage.setItem("sesionIniciada", "true");
+        window.location.href = "index.html";
+      } else {
+        mensajeError.textContent = "❌ Ingresa usuario y contraseña";
+      }
+    }
+  </script>
+</body>
+</html>

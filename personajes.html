@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personajes - Minecraft Wiki</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: url('https://wallpapercave.com/wp/wp4923981.jpg') center/cover;
+      color: #00ff00;
+      font-family: 'Press Start 2P', cursive;
+      text-align: center;
+      margin: 0;
+      padding: 40px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      text-shadow: 2px 2px 0 #000;
+      font-size: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    p {
+      background: rgba(0, 0, 0, 0.6);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel {
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid #00ff00;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #00ff00;
+      width: 180px;
+      height: 180px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .panel:hover {
+      transform: scale(1.15) rotate(2deg);
+      box-shadow: 0 0 25px #00ff00, 0 0 40px #00ff00;
+    }
+
+    .panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-bottom: 2px solid #00ff00;
+    }
+
+    .panel p {
+      background: rgba(0, 0, 0, 0.7);
+      color: #00ff00;
+      margin: 0;
+      padding: 8px;
+      font-size: 8px;
+    }
+
+    a {
+      color: #00ff00;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 50px;
+      padding: 10px 20px;
+      border: 2px solid #00ff00;
+      border-radius: 10px;
+      transition: 0.3s ease;
+      background: rgba(0, 0, 0, 0.6);
+      position: relative;
+      z-index: 1;
+      cursor: pointer;
+    }
+
+    a:hover {
+      background: #00ff00;
+      color: #000;
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #00ff00;
+    }
+
+    /* Chatbot */
+    #chat-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 300px;
+      background: rgba(0, 0, 0, 0.8);
+      border: 2px solid #00ff00;
+      border-radius: 12px;
+      color: #00ff00;
+      font-family: 'Press Start 2P', cursive;
+      padding: 10px;
+      z-index: 100;
+    }
+
+    #chat-log {
+      height: 200px;
+      overflow-y: auto;
+      background: rgba(0,0,0,0.5);
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 10px;
+    }
+
+    #chat-input {
+      width: 80%;
+      padding: 6px;
+      border-radius: 6px;
+      border: none;
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    #chat-btn {
+      padding: 6px;
+      border-radius: 6px;
+      border: none;
+      background: #00ff00;
+      color: #000;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧍 Personajes de Minecraft 🧍</h1>
+  <p>Steve, Alex, aldeanos, mobs y muchas criaturas más.</p>
+
+  <!-- 🎵 Sonidos -->
+  <audio id="hover-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-game-click-1114.mp3"></audio>
+  <audio id="click-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-game-interface-click-1126.mp3"></audio>
+
+  <div class="panel-container">
+    <div class="panel" data-character="Steve">
+      <img src="https://www.bing.com/th/id/OGC.e10b293fcefe96eed3ef14a39c1355e3?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fc.tenor.com%2fzOZ-LlJmCWkAAAAC%2fsteve-minecraft.gif&ehk=mGQfZ7JgdLi%2bLP65I43nijCrouZDbwNDuvof6O09Vnw%3d" alt="Steve">
+      <p>Steve</p>
+    </div>
+
+    <div class="panel" data-character="Alex">
+      <img src="https://www.bing.com/th/id/OGC.93a44babcd8353e723872b23ede7dbf3?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fwikiminecraft.es%2fimages%2f3%2f3f%2fLobo.gif&ehk=MvtgMiLX1QbwUIKDQGYWv%2byDpJr4HsR53rDi7A4r8ws%3d" alt="Alex">
+      <p>Alex</p>
+    </div>
+
+    <div class="panel" data-character="Aldeano">
+      <img src="https://www.bing.com/th/id/OGC.25f99f6f05dc0d684ff3d8f17dc00260?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fminecraft.wiki%2fimages%2fthumb%2fSkeleton_Idle_(Dungeons).gif%2f150px-Skeleton_Idle_(Dungeons).gif%3f07fbf&ehk=nPkGd1NxD5xICHV1l9K7WMO1OzNyNQtYntLhhzZhTIo%3d" alt="Aldeano">
+      <p>Aldeano</p>
+    </div>
+
+    <div class="panel" data-character="Creeper">
+      <img src="https://www.bing.com/th/id/OGC.015a51d2d79585cb5f9ccfc959807492?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia4.giphy.com%2fmedia%2fhIzEUA4a5hGDHRgy9P%2fgiphy.gif&ehk=ZZo77xov%2bKu%2b785Q2cQykoOfOqOvYTE3tJVVAxoTOQU%3d" alt="Creeper">
+      <p>Creeper</p>
+    </div>
+  </div>
+
+  <a href="index.html" id="back-btn">⬅️ Volver al Inicio</a>
+
+  <!-- Chatbot -->
+  <div id="chat-container">
+    <div id="chat-log"></div>
+    <input type="text" id="chat-input" placeholder="Escribe un personaje...">
+    <button id="chat-btn">Enviar</button>
+  </div>
+
+  <script>
+    // sonidos
+    const hoverSound = document.getElementById('hover-sound');
+    const clickSound = document.getElementById('click-sound');
+
+    document.querySelectorAll('.panel, a').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        hoverSound.currentTime = 0;
+        hoverSound.play();
+      });
+      el.addEventListener('click', () => {
+        clickSound.currentTime = 0;
+        clickSound.play();
+      });
+    });
+
+    // chatbot
+    const chatLog = document.getElementById('chat-log');
+    const chatInput = document.getElementById('chat-input');
+    const chatBtn = document.getElementById('chat-btn');
+
+    const characters = {
+      "Steve": "Steve es el protagonista principal de Minecraft, experto en construcción y supervivencia.",
+      "Alex": "Alex es la segunda protagonista, ágil y buena con herramientas y armas.",
+      "Esqueleto": "el tira flechas.",
+      "Creeper": "El Creeper es un mob hostil que explota al acercarse al jugador."
+    };
+
+    function sendMessage() {
+      const input = chatInput.value.trim();
+      if (!input) return;
+
+      chatLog.innerHTML += `<div><strong>Tú:</strong> ${input}</div>`;
+
+      const response = characters[input] || "No conozco a ese personaje, intenta con Steve, Alex, Esqueleto o Creeper.";
+      chatLog.innerHTML += `<div><strong>WikiBot:</strong> ${response}</div>`;
+      chatLog.scrollTop = chatLog.scrollHeight;
+      chatInput.value = '';
+    }
+
+    chatBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', e => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    // Hover en panel muestra info en el chat
+    document.querySelectorAll('.panel').forEach(panel => {
+      panel.addEventListener('mouseenter', () => {
+        const charName = panel.dataset.character;
+        chatLog.innerHTML += `<div><strong>WikiBot:</strong> ${characters[charName]}</div>`;
+        chatLog.scrollTop = chatLog.scrollHeight;
+      });
+    });
+  </script>
+</body>
+</html>

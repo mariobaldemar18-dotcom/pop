@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gólems - Minecraft Wiki</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: url('https://www.bing.com/th/id/OGC.28c96ac60312a3b1f632d5bd642d2c80?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fpa1.narvii.com%2f5845%2faa86445c253d52c324bfa0ce378bb049253e7f01_hq.gif&ehk=alPmz%2fEl6dAa3cl8ad6gFGUKziB6f5HBcERuR1IUMHg%3d') center/cover;
+      font-family: 'Press Start 2P', cursive;
+      color: #00ff00;
+      margin: 0;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      text-shadow: 2px 2px 0 #000;
+      font-size: 22px;
+    }
+
+    p {
+      background: rgba(0, 0, 0, 0.5);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+    }
+
+    .panel-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .panel {
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid #00ff00;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #00ff00;
+      width: 220px;
+      height: 220px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .panel:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px #00ff00, 0 0 40px #00ff00;
+    }
+
+    .panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-bottom: 2px solid #00ff00;
+    }
+
+    .panel p {
+      background: rgba(0, 0, 0, 0.7);
+      color: #00ff00;
+      margin: 0;
+      padding: 10px;
+      font-size: 10px;
+    }
+
+    a {
+      color: #00ff00;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 40px;
+      padding: 10px 20px;
+      border: 2px solid #00ff00;
+      border-radius: 10px;
+      transition: 0.3s ease;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    a:hover {
+      background: #00ff00;
+      color: #000;
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #00ff00;
+    }
+
+    /* === CHATBOT === */
+    .chatbot {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 280px;
+      background: rgba(0,0,0,0.7);
+      border: 2px solid #00ff00;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #00ff00;
+      padding: 10px;
+      font-size: 10px;
+      text-align: left;
+      color: #00ff00;
+    }
+
+    .chatbot h3 {
+      text-align: center;
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-shadow: 0 0 8px #00ff00;
+    }
+
+    #chat-log {
+      height: 120px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 5px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    #user-input {
+      width: 80%;
+      padding: 4px;
+      border: none;
+      border-radius: 5px;
+      background-color: #000;
+      color: #00ff00;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 8px;
+    }
+
+    #send-btn {
+      width: 15%;
+      background-color: #00ff00;
+      border: none;
+      border-radius: 5px;
+      color: #000;
+      cursor: pointer;
+      font-size: 8px;
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    #send-btn:hover {
+      background-color: #00cc00;
+    }
+  </style>
+</head>
+<body>
+  <h1>🗿 Tipos de Gólems 🗿</h1>
+  <p>Conoce a los protectores del mundo de Minecraft</p>
+
+  <div class="panel-container">
+    <div class="panel">
+      <img src="https://www.bing.com/th/id/OGC.7ae5ad6d810d62f2178480507f63db7a?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia.tenor.com%2f2EVv5JZCfGkAAAAM%2firon-golem-angry.gif&ehk=XcR%2fbl1zU65xcZ%2fSJ%2fvINbDKQxOR0TqQ8ZPrX1BPS%2bo%3d" alt="Gólem de Hierro">
+      <p>Gólem de Hierro</p>
+    </div>
+
+    <div class="panel">
+      <img src="https://www.bing.com/th/id/OGC.9a91fbc36f8157e5bff35ced74fa9885?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fuserscontent2.emaze.com%2fimages%2f6b9c319a-4d5f-4d4b-90de-5702f0a4f68a%2f3d71d443-9830-4ddd-9c25-2f5cee58bb70.gif&ehk=WpMi4nyXMuJ%2bfus8Y5QmeRbFrwtKmUyCEyCq4zHFdvA%3d" alt="Gólem de Nieve">
+      <p>Gólem de Nieve</p>
+    </div>
+
+    <div class="panel">
+      <img src="https://www.bing.com/th/id/OGC.55bb9579b196e3fa0469c34e7e2c93c9?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fminecraft.wiki%2fimages%2fthumb%2fFurnace_Golem_Summon.gif%2f240px-Furnace_Golem_Summon.gif%3f1f3bb&ehk=PWFatk9kSdi1%2fGLjUiAxEDVijyIaAP%2by6OUl6fGy97Y%3d" alt="Gólem personalizado">
+      <p>Gólem Personalizado</p>
+    </div>
+
+    <div class="panel">
+      <img src="https://www.bing.com/th/id/OGC.ec9ac1ba33ff62a5e92eabb101b94607?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia0.giphy.com%2fmedia%2fzDuStFVpRJIZ2%2f200.gif%3fcid%3d790b7611sn2asatfe4meqko7xlykclmt7lmlm72nersqnsxd%26ep%3dv1_gifs_search%26rid%3d200.gif%26ct%3dg&ehk=xPm2voyGKLlqK%2fWZcwmU1E%2fcMERoozyboreOXAigMEk%3d" alt="Gólem aldeano">
+      <p>Gólem Aldeano</p>
+    </div>
+  </div>
+
+  <a href="index.html">⬅️ Volver al Inicio</a>
+
+  <!-- CHATBOT -->
+  <div class="chatbot">
+    <h3>🤖 Asistente de Gólems</h3>
+    <div id="chat-log">
+      <p><b>Bot:</b> ¡Hola! Pregúntame por un gólem (hierro, nieve, personalizado o aldeano).</p>
+    </div>
+    <input type="text" id="user-input" placeholder="Escribe aquí...">
+    <button id="send-btn">OK</button>
+  </div>
+
+  <script>
+    const chatLog = document.getElementById("chat-log");
+    const userInput = document.getElementById("user-input");
+    const sendBtn = document.getElementById("send-btn");
+
+    sendBtn.addEventListener("click", enviarMensaje);
+    userInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") enviarMensaje();
+    });
+
+    function enviarMensaje() {
+      const texto = userInput.value.toLowerCase().trim();
+      if (texto === "") return;
+
+      agregarMensaje("Tú", texto);
+      userInput.value = "";
+
+      let respuesta = "Hmm... no conozco ese tipo de gólem 😅, prueba con otro.";
+
+      if (texto.includes("hierro")) {
+        respuesta = "🛠️ El Gólem de Hierro protege aldeas, ataca mobs hostiles y tiene mucha vida. Se crea con hierro y una calabaza.";
+      } else if (texto.includes("nieve")) {
+        respuesta = "❄️ El Gólem de Nieve lanza bolas de nieve a los enemigos. Se derrite en biomas cálidos, ¡así que cuidado con el sol!";
+      } else if (texto.includes("personalizado")) {
+        respuesta = "🔥 El Gólem Personalizado es una creación experimental. Puedes modificar su textura, fuerza o ataques según el mod que uses.";
+      } else if (texto.includes("pollito")) {
+        respuesta = "🏡 pollito pio pio pone huevos para hacer pasteles.";
+      }
+
+      setTimeout(() => {
+        agregarMensaje("Bot", respuesta);
+      }, 500);
+    }
+
+    function agregarMensaje(remitente, mensaje) {
+      const p = document.createElement("p");
+      p.innerHTML = `<b>${remitente}:</b> ${mensaje}`;
+      chatLog.appendChild(p);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+  </script>
+</body>
+</html>

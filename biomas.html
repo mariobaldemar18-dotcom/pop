@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biomas - Minecraft Wiki</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: url('https://www.bing.com/th/id/OGC.634014c319fb0350b421fffcf5d5175a?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fc.tenor.com%2feIBXgrLR4ZwAAAAd%2fminecraft.gif&ehk=4ZEDu8%2fztef25OaFJjTVMttu4Tp95VCBdAll8IMd2Fg%3d') center/cover fixed;
+      font-family: 'Press Start 2P', cursive;
+      color: #00ff00;
+      text-align: center;
+      margin: 0;
+      padding: 50px 20px;
+      backdrop-filter: blur(2px);
+    }
+
+    h1 {
+      font-size: 18px;
+      text-shadow: 0 0 10px #00ff00;
+      margin-bottom: 40px;
+    }
+
+    p {
+      font-size: 10px;
+      color: #ffffff;
+      text-shadow: 0 0 8px #00ff00;
+      margin-bottom: 40px;
+    }
+
+    /* === CONTENEDOR DE PANEL === */
+    .biomas-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      justify-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* === TARJETAS DE BIOMAS === */
+    .bioma {
+      position: relative;
+      width: 250px;
+      height: 180px;
+      border: 3px solid #00ff00;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 20px #00ff00;
+      transition: all 0.3s ease;
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    .bioma img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.3s ease;
+      filter: brightness(0.8);
+    }
+
+    .bioma:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px #00ff00;
+    }
+
+    .bioma:hover img {
+      filter: brightness(1);
+    }
+
+    .bioma-title {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      color: #00ff00;
+      font-size: 10px;
+      text-shadow: 0 0 8px #000;
+      background: rgba(0,0,0,0.5);
+      padding: 5px 0;
+    }
+
+    /* === BOTÓN DE REGRESAR === */
+    .back-btn {
+      display: inline-block;
+      margin-top: 50px;
+      color: #00ff00;
+      text-decoration: none;
+      font-size: 10px;
+      padding: 10px 20px;
+      border: 2px solid #00ff00;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease;
+      text-shadow: 0 0 8px #00ff00;
+    }
+
+    .back-btn:hover {
+      background-color: #00ff00;
+      color: #000;
+      transform: scale(1.2);
+      text-shadow: none;
+    }
+
+    /* === CHATBOT === */
+    .chatbot {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 280px;
+      background: rgba(0,0,0,0.7);
+      border: 2px solid #00ff00;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #00ff00;
+      padding: 10px;
+      font-size: 10px;
+      text-align: left;
+      color: #00ff00;
+    }
+
+    .chatbot h3 {
+      text-align: center;
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-shadow: 0 0 8px #00ff00;
+    }
+
+    #chat-log {
+      height: 120px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 5px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    #user-input {
+      width: 80%;
+      padding: 4px;
+      border: none;
+      border-radius: 5px;
+      background-color: #000;
+      color: #00ff00;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 8px;
+    }
+
+    #send-btn {
+      width: 15%;
+      background-color: #00ff00;
+      border: none;
+      border-radius: 5px;
+      color: #000;
+      cursor: pointer;
+      font-size: 8px;
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    #send-btn:hover {
+      background-color: #00cc00;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌳 Biomas de Minecraft 🌳</h1>
+  <p>Explora los increíbles mundos naturales del juego. Cada bioma tiene su propio clima, criaturas y secretos ocultos.</p>
+
+  <div class="biomas-container">
+    <div class="bioma">
+      <img src="https://i.gifer.com/origin/93/93ae6b8e0686c7d4adfb9fe85c2ed16c_w200.gif" alt="Llanuras">
+      <div class="bioma-title">🌾 Llanuras</div>
+    </div>
+    <div class="bioma">
+      <img src="https://www.bing.com/th/id/OGC.9d8d1740c28cd299cc04d6a5fd78535d?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia.giphy.com%2fmedia%2fyCGcgNEckT3qw%2fgiphy.gif&ehk=F2NJv%2fjCKh1iubCpc6nzCAX0RCsfy7qcoRmItkO3tOY%3d" alt="Desierto">
+      <div class="bioma-title">🏜️ Desierto</div>
+    </div>
+    <div class="bioma">
+      <img src="https://www.bing.com/th/id/OGC.3ef4a460dbb50287e616543a4d5a1ac3?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia.tenor.com%2f3tu17YEoNYMAAAAM%2fpanda-minecraft-panda.gif&ehk=GKfWm1Ed0FVnWChVq50XT3%2f0PF0oPDa2RojnsBP%2bVpk%3d" alt="Jungla">
+      <div class="bioma-title">🌴 Jungla</div>
+    </div>
+    <div class="bioma">
+      <img src="https://www.bing.com/th/id/OGC.85b7805462fa015267ecbccbdc7d5621?o=7&cb=12&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia.giphy.com%2fmedia%2fT2YDsbepp2DFm%2fgiphy.gif&ehk=Bs0v6LgdzsB3Zif95tXrPdHHbeOANSNgRA221vqxNSU%3d" alt="Tundra Nevada">
+      <div class="bioma-title">❄️ Tundra Nevada</div>
+    </div>
+  </div>
+
+  <a href="index.html" class="back-btn">⬅️ Volver al Inicio</a>
+
+  <!-- CHATBOT -->
+  <div class="chatbot">
+    <h3>🤖 Asistente de Biomas</h3>
+    <div id="chat-log">
+      <p><b>Bot:</b> ¡Hola! Pregúntame por un bioma (llanuras, desierto, jungla o tundra).</p>
+    </div>
+    <input type="text" id="user-input" placeholder="Escribe aquí...">
+    <button id="send-btn">OK</button>
+  </div>
+
+  <script>
+    const chatLog = document.getElementById("chat-log");
+    const userInput = document.getElementById("user-input");
+    const sendBtn = document.getElementById("send-btn");
+
+    sendBtn.addEventListener("click", enviarMensaje);
+    userInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") enviarMensaje();
+    });
+
+    function enviarMensaje() {
+      const texto = userInput.value.toLowerCase().trim();
+      if (texto === "") return;
+
+      agregarMensaje("Tú", texto);
+      userInput.value = "";
+
+      let respuesta = "No entiendo, prueba con otro bioma 😅";
+
+      if (texto.includes("llanura")) {
+        respuesta = "🌾 Las Llanuras son biomas amplios y verdes. Hay caballos, aldeas y mucha hierba. Perfecto para construir.";
+      } else if (texto.includes("desierto")) {
+        respuesta = "🏜️ El Desierto es árido, con arena, cactus y templos. Aparecen aldeas con casas de piedra arenisca.";
+      } else if (texto.includes("jungla")) {
+        respuesta = "🌴 La Jungla es densa y llena de árboles gigantes. Hay loros, pandas y templos escondidos entre la vegetación.";
+      } else if (texto.includes("tundra") || texto.includes("nieve")) {
+        respuesta = "❄️ La Tundra Nevada está cubierta de hielo y nieve. Aquí puedes ver conejos blancos y osos polares.";
+      }
+
+      setTimeout(() => {
+        agregarMensaje("Bot", respuesta);
+      }, 500);
+    }
+
+    function agregarMensaje(remitente, mensaje) {
+      const p = document.createElement("p");
+      p.innerHTML = `<b>${remitente}:</b> ${mensaje}`;
+      chatLog.appendChild(p);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+  </script>
+</body>
+</html>

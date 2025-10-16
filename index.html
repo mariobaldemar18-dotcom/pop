@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Wiki - Inicio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Press Start 2P', cursive;
+      background-image: url('https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/es_LA/games/switch/m/minecraft-switch/hero');
+      background-size: cover;
+      background-position: center;
+      color: #000000;
+      margin: 0;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* === ENCABEZADO === */
+    header {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-bottom: 4px solid #00ff00;
+      box-shadow: 0 0 20px #00ff00;
+    }
+
+    header h1 {
+      text-shadow: 2px 2px 0 #00ff00;
+      font-size: 18px;
+      animation: brillar 2s infinite alternate;
+    }
+
+    /* === MENÚ DE NAVEGACIÓN === */
+    nav {
+      background-color: rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px;
+      border-bottom: 2px solid #00ff00;
+      box-shadow: 0 0 15px #00ff00;
+    }
+
+    nav a {
+      color: #000000;
+      text-decoration: none;
+      font-size: 10px;
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00ff00;
+      text-shadow: 0 0 10px #00ff00;
+      transform: scale(1.3);
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    /* === CONTENIDO === */
+    .content {
+      margin-top: 60px;
+      background: rgba(0, 0, 0, 0.3);
+      display: inline-block;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px #00ff00;
+      backdrop-filter: blur(2px);
+      animation: aparecer 1.2s ease;
+    }
+
+    .content h2, .content p {
+      color: #000000;
+      text-shadow: 0 0 4px #00ff00;
+    }
+
+    /* === PIE DE PÁGINA === */
+    footer {
+      background-color: rgba(0, 0, 0, 0.3);
+      color: #000000;
+      font-size: 10px;
+      padding: 20px;
+      border-top: 2px solid #00ff00;
+      box-shadow: 0 0 10px #00ff00;
+      backdrop-filter: blur(2px);
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: #000000;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #00ff00;
+      text-shadow: 0 0 5px #00ff00;
+    }
+
+    /* === BOTÓN SALIR === */
+    .logout {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      background-color: red;
+      border: none;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .logout:hover {
+      background-color: darkred;
+      transform: scale(1.2);
+    }
+
+    /* === BARRAS LATERALES === */
+    .side-info {
+      position: fixed;
+      top: 35%;
+      width: 200px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 2px solid #00ff00;
+      box-shadow: 0 0 20px #00ff00;
+      color: #00ff00;
+      font-size: 8px;
+      padding: 15px;
+      border-radius: 10px;
+      animation: brillar 2s infinite alternate;
+      z-index: 10;
+    }
+
+    .left-side {
+      left: 15px;
+    }
+
+    .right-side {
+      right: 15px;
+    }
+
+    .side-info a {
+      color: #00ff00;
+      text-decoration: none;
+    }
+
+    .side-info a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 5px #ffffff;
+    }
+
+    /* === BOTÓN DE CONTACTO === */
+    .contact-btn {
+      display: inline-block;
+      margin-top: 15px;
+      background-color: #00ff00;
+      color: black;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      box-shadow: 0 0 10px #00ff00;
+    }
+
+    .contact-btn:hover {
+      background-color: black;
+      color: #00ff00;
+      transform: scale(1.2);
+      box-shadow: 0 0 20px #00ff00;
+    }
+
+    /* === ANIMACIONES === */
+    @keyframes brillar {
+      from { text-shadow: 0 0 2px #00ff00; }
+      to { text-shadow: 0 0 15px #00ff00; }
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button class="logout" onclick="cerrarSesion()">Salir</button>
+    <h1>🌍 Minecraft Wiki 🌍</h1>
+  </header>
+
+  <nav>
+    <a href="personajes.html">Personajes</a>
+    <a href="biomas.html">Biomas</a>
+    <a href="golems.html">Gólems</a>
+    <a href="minijuego.html">Minijuego</a>
+  </nav>
+
+  <div class="content">
+    <h2>Bienvenido a la Wiki de Craft</h2>
+    <p>Explora los secretos del mundo de Minecraft. Conoce sus biomas, personajes y criaturas únicas.</p>
+    <p>¡También puedes divertirte con nuestro minijuego interactivo!</p>
+    <a class="contact-btn" href="mailto:mariobaldemar18@gmail.com?subject=Mensaje%20desde%20Minecraft%20Wiki&body=Hola%20Wiki%20de%20Minecraft%2C%20quiero%20enviar%20una%20sugerencia%20o%20comentario.">
+      ✉️ Enviar mensaje
+    </a>
+  </div>
+
+  <!-- Barras laterales -->
+  <div class="side-info left-side">
+    💬 ¿Tienes dudas?<br>
+    <br>
+    Envía un mensaje a:<br>
+    <a href="mailto:mariobaldemar18@gmail.com">mariobaldemar18@gmail.com</a>
+  </div>
+
+  <div class="side-info right-side">
+    📖 Aprende más sobre Minecraft<br><br>
+    ¡Explora cada rincón del juego y descubre todos sus secretos!
+  </div>
+
+  <footer>
+    Desarrolladores: Francisco Javier Mata Rojas y Mario Baldemar Orantes García<br>
+    Contacto: <a href="mailto:mariobaldemar18@gmail.com">mariobaldemar18@gmail.com</a><br>
+    © 2025 Minecraft Wiki - Proyecto educativo
+  </footer>
+
+  <script>
+    if (!localStorage.getItem("sesionIniciada")) {
+      window.location.href = "login.html";
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem("sesionIniciada");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
